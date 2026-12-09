@@ -22,8 +22,10 @@ All implementations keep the first input word for each anagram group and return 
 
 `FunWithAnagrams4` in `exercise4.go` manually builds sorted-rune signatures, tracks seen signatures in a map, and orders the retained words with nested loops.
 
-Here, “without a library” means **without a sorting helper**. `sort` is part of Go's standard library, not an external dependency. `FunWithAnagrams4` does not use `sort.Slice`, `sort.Strings`, or the other solution helpers. It uses loops, rune slices, a map, and direct comparisons.
+Immediately below it, `FunWithAnagrams4UsingSort` performs the same work using Go's standard library: `sort.Slice` orders the runes in each word, and `sort.Strings` orders the retained words. Its time is `O(n*k log k + r log r)`, where `r` is the number of retained words; auxiliary space is `O(n*k)`.
 
-Run the comparison program with `go run ./cmd/anagrams` to see all four approaches. Select **Debug Anagrams Variants** in VS Code, set a breakpoint in `FunWithAnagrams4`, and press F5. Step through the loops to inspect signature creation and result ordering.
+Here, “without a library” means **without a sorting helper**. `sort` is part of Go's standard library, not an external dependency. `FunWithAnagrams4` does not use `sort.Slice`, `sort.Strings`, or the other solution helpers. It uses loops, rune slices, a map, and direct comparisons. The function beneath it shows the library-based alternative.
+
+Run the comparison program with `go run ./cmd/anagrams` to compare the manual and library-based versions. Select **Debug Anagrams Variants** in VS Code, set a breakpoint in either `FunWithAnagrams4` or `FunWithAnagrams4UsingSort`, and press F5.
 
 Run package tests with `go test -v ./algorithms/anagrams` and benchmarks with `go test -bench=. -benchmem ./algorithms/anagrams` to explore its behavior and performance.
