@@ -7,7 +7,7 @@ import (
 )
 
 func main() {
-	words := []string{"4", "code", "doce", "ecod", "framer", "frame"}
+	words := []string{"code", "doce", "ecod", "framer", "frame"}
 	fmt.Println("Versión 1 (firma con sort.Slice):", anagrams.FunWithAnagrams(words))
 	manualResult := anagrams.FunWithAnagramsManual(words)
 	fmt.Println("Versión 1 manual (misma firma con loops):", manualResult)

@@ -13,6 +13,7 @@ Hands-on Go lab for learning algorithms, Big O, and data structures through prog
 
 See [the learning path](docs/learning-path.md) and [the complexity guide](docs/complexity-guide.md).
 The first algorithm exercises are in [Anagrams](algorithms/anagrams/README.md).
+Try the [Most Repeated Letter exercise](algorithms/strings/most_repeated_letter/README.md) next.
 
 ## Application scaffold
 
