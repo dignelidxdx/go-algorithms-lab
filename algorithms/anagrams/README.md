@@ -18,12 +18,12 @@ All implementations keep the first input word for each anagram group and return 
 - Version 2 time: `O(n² * k + n log n)`; auxiliary space: `O(n * k)`.
 - Version 3 counts runes and sorts the distinct runes in each word; time is `O(n * (k + u log u) + n log n)`, where `u` is the maximum number of distinct runes in a word. Auxiliary space: `O(n * u)`.
 
-## Your fourth exercise
+## Fourth implementation: manual sorting
 
-Implement `FunWithAnagrams4` in `exercise4.go`. Keep the first spelling from each anagram group, then return the retained words in lexicographical order. The function is an unimplemented scaffold so you can solve it yourself.
+`FunWithAnagrams4` in `exercise4.go` manually builds sorted-rune signatures, tracks seen signatures in a map, and orders the retained words with nested loops.
 
-The rule “without a library” here means **without a sorting helper**. `sort` is part of Go's standard library, not an external dependency. For this exercise, do not use `sort.Slice`, `sort.Strings`, or the existing solution helpers. You may use language features such as loops, slices, rune conversion, and maps. The function comment above the scaffold includes the input/output example and constraints.
+Here, “without a library” means **without a sorting helper**. `sort` is part of Go's standard library, not an external dependency. `FunWithAnagrams4` does not use `sort.Slice`, `sort.Strings`, or the other solution helpers. It uses loops, rune slices, a map, and direct comparisons.
 
-Run the comparison program with `go run ./cmd/anagrams`; the fourth result will remain empty until you implement it. Select **Debug Anagrams Variants** in VS Code, set a breakpoint in `FunWithAnagrams4`, and press F5. For the manual signature approach, set a breakpoint in `signatureManual` to step through `i` and `j`.
+Run the comparison program with `go run ./cmd/anagrams` to see all four approaches. Select **Debug Anagrams Variants** in VS Code, set a breakpoint in `FunWithAnagrams4`, and press F5. Step through the loops to inspect signature creation and result ordering.
 
-Run package tests with `go test -v ./algorithms/anagrams` and benchmarks with `go test -bench=. -benchmem ./algorithms/anagrams` after you implement the exercise.
+Run package tests with `go test -v ./algorithms/anagrams` and benchmarks with `go test -bench=. -benchmem ./algorithms/anagrams` to explore its behavior and performance.
