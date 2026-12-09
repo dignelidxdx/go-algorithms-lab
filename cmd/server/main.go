@@ -19,11 +19,11 @@ func main() {
 	handler := router.New(httpController)
 
 	server := &http.Server{
-		Addr:              ":8080",
+		Addr:              ":8000",
 		Handler:           handler,
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
-	log.Println("server listening on :8080")
+	log.Println("server listening on :8000")
 	log.Fatal(server.ListenAndServe())
 }

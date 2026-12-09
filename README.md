@@ -12,6 +12,7 @@ Hands-on Go lab for learning algorithms, Big O, and data structures through prog
 6. Practice problems by difficulty
 
 See [the learning path](docs/learning-path.md) and [the complexity guide](docs/complexity-guide.md).
+The first algorithm exercises are in [Anagrams](algorithms/anagrams/README.md).
 
 ## Application scaffold
 
@@ -41,12 +42,13 @@ algorithms/       Standalone algorithm exercises and tests
 go run ./cmd/server
 ```
 
-The server listens on `:8080`. Try `GET http://localhost:8080/health` and
-`GET http://localhost:8080/hello?name=Go`.
+The server listens on `:8000`. Try `GET http://localhost:8000/health` and
+`GET http://localhost:8000/hello?name=Go`.
 
 In VS Code, open **Run and Debug** to choose **Debug server**, **Debug Anagrams
-tests**, or **Debug Exchange Sort**. To run the sorting trace from a terminal,
-use `go run ./cmd/exchange-sort`; see its [exercise guide](algorithms/sorting/exchange/README.md).
+tests**, **Debug Anagrams Variants**, or **Debug Exchange Sort**. Run and compare
+the three anagram implementations with `go run ./cmd/anagrams`. To run the
+sorting trace, use `go run ./cmd/exchange-sort`; see its [exercise guide](algorithms/sorting/exchange/README.md).
 
 The dependency injection and inversion of control are visible in
 `cmd/server/main.go`: it creates the concrete memory repository and passes it
