@@ -17,16 +17,18 @@ See [the learning path](docs/learning-path.md) and [the complexity guide](docs/c
 
 The `internal/` package contains a small example of dependency injection and
 inversion of control. `cmd/server` is the composition root: it constructs the
-repository, injects it into the service, and injects the service into the HTTP
-controller. The example uses only the Go standard library and keeps the
-algorithms exercises independent from this application scaffold.
+repository, injects it into the service, injects the service into the HTTP
+controller, and passes the controller to the router. Gin is used only at the
+HTTP adapter boundary; algorithms exercises remain independent of it.
 
 ```text
 cmd/server/       Application entry point and dependency wiring
 internal/
-  controller/     HTTP input/output adapter
+  controller/     HTTP handlers, independent of route registration
+  router/         Gin engine and route registration
   service/        Application behavior and repository port
   repository/     In-memory adapter
+algorithms/       Standalone algorithm exercises and tests
 ```
 
 ## Requirements
@@ -41,6 +43,17 @@ go run ./cmd/server
 
 The server listens on `:8080`. Try `GET http://localhost:8080/health` and
 `GET http://localhost:8080/hello?name=Go`.
+
+In VS Code, open **Run and Debug** to choose **Debug server**, **Debug Anagrams
+tests**, or **Debug Exchange Sort**. To run the sorting trace from a terminal,
+use `go run ./cmd/exchange-sort`; see its [exercise guide](algorithms/sorting/exchange/README.md).
+
+The dependency injection and inversion of control are visible in
+`cmd/server/main.go`: it creates the concrete memory repository and passes it
+to the service constructor. The service receives its `GreetingRepository`
+interface; the service is then passed to the controller constructor, and that
+controller is passed to `router.New`. Each layer depends on the smaller
+interface it consumes, while `main` owns the concrete wiring.
 
 ## Test and benchmark
 
@@ -62,7 +75,9 @@ complexity/
 data-structures/
   arrays/ linked-lists/ stacks/ queues/ hash-tables/ trees/ heaps/ graphs/
 algorithms/
-  searching/ sorting/ recursion/ backtracking/ greedy/ dynamic-programming/
+  anagrams/ searching/ sorting/ recursion/ backtracking/ greedy/ dynamic-programming/
+cmd/
+  server/ exchange-sort/
 problems/
   easy/ medium/ hard/
 docs/

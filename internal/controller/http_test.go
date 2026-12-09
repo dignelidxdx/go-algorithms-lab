@@ -1,64 +1,47 @@
 package controller
 
 import (
+	"context"
 	"net/http"
 	"net/http/httptest"
-	"strings"
 	"testing"
 
-	"github.com/dignelidxdx/go-algorithms-lab/internal/repository"
-	"github.com/dignelidxdx/go-algorithms-lab/internal/service"
+	"github.com/gin-gonic/gin"
 )
 
-func TestHTTPFlow(t *testing.T) {
-	// Build the same dependency graph as cmd/server, using an in-memory repository.
-	repo := repository.NewMemory()
-	app := service.New(repo)
-	handler := New(app)
+type fakeGreeter struct{}
 
-	tests := []struct {
-		name       string
-		path       string
-		wantStatus int
-		wantBody   string
-	}{
-		{
-			name:       "health check",
-			path:       "/health",
-			wantStatus: http.StatusNoContent,
-		},
-		{
-			name:       "greeting",
-			path:       "/hello?name=Go",
-			wantStatus: http.StatusOK,
-			wantBody:   `{"message":"Hello, Go!"}`,
-		},
-		{
-			name:       "default greeting",
-			path:       "/hello",
-			wantStatus: http.StatusOK,
-			wantBody:   `{"message":"Hello, world!"}`,
-		},
-		{
-			name:       "unknown route",
-			path:       "/missing",
-			wantStatus: http.StatusNotFound,
-		},
+func (fakeGreeter) Greet(_ context.Context, name string) (string, error) {
+	return "Hello, " + name + "!", nil
+}
+
+func TestHello(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	handler := New(fakeGreeter{})
+	response := httptest.NewRecorder()
+	context, _ := gin.CreateTestContext(response)
+	context.Request = httptest.NewRequest(http.MethodGet, "/hello?name=Go", nil)
+
+	handler.Hello(context)
+
+	if response.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d", response.Code, http.StatusOK)
 	}
+	if got, want := response.Body.String(), `{"message":"Hello, Go!"}`; got != want {
+		t.Errorf("body = %q, want %q", got, want)
+	}
+}
 
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			request := httptest.NewRequest(http.MethodGet, tt.path, nil)
-			response := httptest.NewRecorder()
+func TestHealth(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	handler := New(fakeGreeter{})
+	response := httptest.NewRecorder()
+	context, _ := gin.CreateTestContext(response)
+	context.Request = httptest.NewRequest(http.MethodGet, "/health", nil)
 
-			handler.ServeHTTP(response, request)
+	handler.Health(context)
 
-			if response.Code != tt.wantStatus {
-				t.Fatalf("status = %d, want %d", response.Code, tt.wantStatus)
-			}
-			if tt.wantBody != "" && !strings.Contains(response.Body.String(), tt.wantBody) {
-				t.Errorf("body = %q, want it to contain %q", response.Body.String(), tt.wantBody)
-			}
-		})
+	if got := context.Writer.Status(); got != http.StatusNoContent {
+		t.Errorf("status = %d, want %d", got, http.StatusNoContent)
 	}
 }
