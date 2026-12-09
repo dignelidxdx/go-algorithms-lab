@@ -1,2 +1,76 @@
-# go-algorithms-lab
+# Go Algorithms Lab
+
 Hands-on Go lab for learning algorithms, Big O, and data structures through progressive exercises, tests, and benchmarks.
+
+## Learning path
+
+1. Go fundamentals and problem-solving patterns
+2. Time and space complexity
+3. Core data structures
+4. Searching, sorting, recursion, and graph algorithms
+5. Backtracking, greedy algorithms, and dynamic programming
+6. Practice problems by difficulty
+
+See [the learning path](docs/learning-path.md) and [the complexity guide](docs/complexity-guide.md).
+
+## Application scaffold
+
+The `internal/` package contains a small example of dependency injection and
+inversion of control. `cmd/server` is the composition root: it constructs the
+repository, injects it into the service, and injects the service into the HTTP
+controller. The example uses only the Go standard library and keeps the
+algorithms exercises independent from this application scaffold.
+
+```text
+cmd/server/       Application entry point and dependency wiring
+internal/
+  controller/     HTTP input/output adapter
+  service/        Application behavior and repository port
+  repository/     In-memory adapter
+```
+
+## Requirements
+
+- Go 1.22 or newer
+
+## Run
+
+```sh
+go run ./cmd/server
+```
+
+The server listens on `:8080`. Try `GET http://localhost:8080/health` and
+`GET http://localhost:8080/hello?name=Go`.
+
+## Test and benchmark
+
+```sh
+go test ./...
+go test -bench=. ./...
+```
+
+Exercises should include focused tests and document expected time and space
+complexity. Add benchmarks when comparing implementations or data sizes can
+answer a useful question; benchmarks complement complexity analysis, they do
+not replace it.
+
+## Repository structure
+
+```text
+fundamentals/
+complexity/
+data-structures/
+  arrays/ linked-lists/ stacks/ queues/ hash-tables/ trees/ heaps/ graphs/
+algorithms/
+  searching/ sorting/ recursion/ backtracking/ greedy/ dynamic-programming/
+problems/
+  easy/ medium/ hard/
+docs/
+  learning-path.md complexity-guide.md
+cmd/server/
+internal/
+```
+
+Each practice can include a short `README.md`, an implementation, table-driven
+tests, and an optional benchmark file. Write down the problem, edge cases,
+approach, and time/space complexity before or alongside the solution.
