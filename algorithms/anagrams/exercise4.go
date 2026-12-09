@@ -8,8 +8,8 @@ import "sort"
 //
 // Example:
 //
-//	input:  []string{"code", "doce", "frame"}
-//	output: []string{"code", "frame"}
+//	input:  []string{"code", "doce", "ecod", "framer", "frame"}
+//	output: []string{"code", "frame", "framer"}
 //
 // Time: O(n*k² + n²*k), where n is the word count and k is the maximum rune
 // count in a word. Auxiliary space: O(n*k) for signatures and retained words.

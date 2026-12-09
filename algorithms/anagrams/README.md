@@ -2,6 +2,13 @@
 
 Given a list of words, keep the first word for each anagram group and return the retained words sorted lexicographically. This follows the intent of the supplied Java exercise.
 
+Example:
+
+```text
+["code", "doce", "ecod", "framer", "frame"]
+→ ["code", "frame", "framer"]
+```
+
 ## Three exercise statements
 
 1. **Canonical signature:** keep the first word from each anagram group by sorting its runes and tracking signatures in a map (`FunWithAnagrams`).
