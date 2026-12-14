@@ -12,19 +12,22 @@ func CodingChallenge(str string) string {
 	length := len(str)
 
 	for i := 0; i < length; i++ {
-		c := str[i]
-		if c < 'a' || c > 'z' {
+		char := str[i]
+		// reinicia el inicio y el último índice de las vocales si encuentra un carácter que no sea una letra minúscula
+		if char < 'a' || char > 'z' {
 			start = i + 1
 			last = [5]int{-1, -1, -1, -1, -1}
 			continue
 		}
 
-		if i > start && c < str[i-1] {
+		// rompe cuando llega una vocal que es menor que la anterior, reiniciando el inicio y el último índice de las vocales
+		if i > start && char < str[i-1] {
 			start = i
 			last = [5]int{-1, -1, -1, -1, -1}
 		}
 
-		switch c {
+		// actualiza el último índice de la vocal correspondiente
+		switch char {
 		case 'a':
 			last[0] = i
 		case 'e':

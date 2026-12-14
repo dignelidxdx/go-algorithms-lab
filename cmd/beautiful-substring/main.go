@@ -7,7 +7,7 @@ import (
 )
 
 func main() {
-	input := "abcdeiaaioaaaeiiioouuu"
+	input := "12aeieoubcdeiaaioaaaeiiioouuu"
 	fmt.Println("Input:", input)
 	fmt.Println("Output:", beautifulsubstring.CodingChallenge(input))
 }
