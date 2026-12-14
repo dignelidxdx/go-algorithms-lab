@@ -92,3 +92,5 @@ internal/
 Each practice can include a short `README.md`, an implementation, table-driven
 tests, and an optional benchmark file. Write down the problem, edge cases,
 approach, and time/space complexity before or alongside the solution.
+
+The fifth practice problem is [Beautiful Substring](algorithms/strings/beautiful_substring/README.md).

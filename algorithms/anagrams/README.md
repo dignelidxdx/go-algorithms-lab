@@ -36,3 +36,7 @@ Here, “without a library” means **without a sorting helper**. `sort` is part
 Run the comparison program with `go run ./cmd/anagrams` to compare the manual and library-based versions. Select **Debug Anagrams Variants** in VS Code, set a breakpoint in either `FunWithAnagrams4` or `FunWithAnagrams4UsingSort`, and press F5.
 
 Run package tests with `go test -v ./algorithms/anagrams` and benchmarks with `go test -bench=. -benchmem ./algorithms/anagrams` to explore its behavior and performance.
+
+## Exercise 5: beautiful substring
+
+The fifth practice problem is a string-scanning challenge, not an anagram variant. See [Beautiful Substring](../strings/beautiful_substring/README.md).
