@@ -6,15 +6,26 @@ import "strconv"
 // A beautiful substring is nondecreasing alphabetically and contains all five
 // English vowels at least once.
 func CodingChallenge(str string) string {
+	// Initialize an array to keep track of the last index of each vowel
+	// Why last, start longest, length, and i?
+	// Because we want to find the longest substring that meets the criteria of being beautiful.
+	// We need to keep track of the last occurrence of each vowel to ensure that all vowels are
+	// present in the substring. The start variable helps us determine where the current substring
+	// begins, and longest keeps track of the maximum length found so far. }
+	// The length variable is used to iterate through the string, and i is the current index in the loop.
 	last := [5]int{-1, -1, -1, -1, -1}
+	// start is the starting index of the current substring being evaluated. substrings are evaluated from this index to the current index i.
 	start := 0
 	longest := 0
 	length := len(str)
 
+	// Iterate through the string to find the longest beautiful substring,
+	// each letter is checked to see if it is a vowel and if it is in nondecreasing order.
 	for i := 0; i < length; i++ {
 		char := str[i]
 		// reinicia el inicio y el último índice de las vocales si encuentra un carácter que no sea una letra minúscula
 		if char < 'a' || char > 'z' {
+			// Reset start and last indices if a non-lowercase letter is found
 			start = i + 1
 			last = [5]int{-1, -1, -1, -1, -1}
 			continue
@@ -40,6 +51,8 @@ func CodingChallenge(str string) string {
 			last[4] = i
 		}
 
+		// Check if all vowels are present in the current substring
+		//allVowelsPresent := true
 		earliestLast := last[0]
 		for j := 1; j < len(last); j++ {
 			if last[j] < earliestLast {
@@ -47,7 +60,10 @@ func CodingChallenge(str string) string {
 			}
 		}
 
+		// If all vowels are present, update the longest beautiful substring length
+		// i-start+1 gives the length of the current substring from start to i
 		if earliestLast >= start && i-start+1 > longest {
+			// Update longest if the current substring is longer than the previous longest
 			longest = i - start + 1
 		}
 	}
