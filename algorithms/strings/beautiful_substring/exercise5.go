@@ -70,6 +70,7 @@ func CodingChallenge(str string) string {
 		// earliestLast >= start: ensures that all vowels are within the current substring
 		if earliestLast >= start && i-start+1 > longest {
 			// Update longest if the current substring is longer than the previous longest
+			// example: if the current substring is "aeiou" and longest was 4, it will update to 5, i = 4, start = 0, longest = 5
 			longest = i - start + 1
 		}
 	}

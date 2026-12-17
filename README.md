@@ -94,3 +94,5 @@ tests, and an optional benchmark file. Write down the problem, edge cases,
 approach, and time/space complexity before or alongside the solution.
 
 The fifth practice problem is [Beautiful Substring](algorithms/strings/beautiful_substring/README.md).
+
+The sixth algorithm exercise is [Maximum Sum of a Consecutive Run](algorithms/arrays/consecutive_run/README.md).
