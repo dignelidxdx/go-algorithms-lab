@@ -14,9 +14,12 @@ func CodingChallenge(str string) string {
 	// begins, and longest keeps track of the maximum length found so far. }
 	// The length variable is used to iterate through the string, and i is the current index in the loop.
 	last := [5]int{-1, -1, -1, -1, -1}
-	// start is the starting index of the current substring being evaluated. substrings are evaluated from this index to the current index i.
+	// start is the starting index of the current substring being evaluated.
+	// substrings are evaluated from this index to the current index i.
 	start := 0
+	// longest keeps track of the length of the longest beautiful substring found so far.
 	longest := 0
+	// length is the total number of characters in the input string str.
 	length := len(str)
 
 	// Iterate through the string to find the longest beautiful substring,
@@ -54,6 +57,8 @@ func CodingChallenge(str string) string {
 		// Check if all vowels are present in the current substring
 		//allVowelsPresent := true
 		earliestLast := last[0]
+		// Find the earliest last index among the vowels to ensure all are present
+		// if -1 is found, it means that vowel is not present in the current substring
 		for j := 1; j < len(last); j++ {
 			if last[j] < earliestLast {
 				earliestLast = last[j]
@@ -62,6 +67,7 @@ func CodingChallenge(str string) string {
 
 		// If all vowels are present, update the longest beautiful substring length
 		// i-start+1 gives the length of the current substring from start to i
+		// earliestLast >= start: ensures that all vowels are within the current substring
 		if earliestLast >= start && i-start+1 > longest {
 			// Update longest if the current substring is longer than the previous longest
 			longest = i - start + 1
